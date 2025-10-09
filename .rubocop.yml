@@ -26,6 +26,7 @@ Style/StringLiterals:
     - 'app/controllers/**/*'
     - 'app/models/**/*'
     - 'app/services/**/*'
+    - 'spec/**/*'
 
 Style/StringLiteralsInInterpolation:
   EnforcedStyle: double_quotes
@@ -33,6 +34,7 @@ Style/StringLiteralsInInterpolation:
     - 'app/controllers/**/*'
     - 'app/models/**/*'
     - 'app/services/**/*'
+    - 'spec/**/*'
 
 Style/FrozenStringLiteralComment:
   Enabled: true
@@ -41,6 +43,10 @@ Style/FrozenStringLiteralComment:
     - 'app/controllers/**/*'
     - 'app/models/**/*'
     - 'app/services/**/*'
+    - 'spec/**/*'
+
+Layout/TrailingEmptyLines:
+  Enabled: true
 
 Rails:
   Enabled: true

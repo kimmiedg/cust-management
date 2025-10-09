@@ -4,6 +4,7 @@ require "rails_helper"
 
 RSpec.describe Customer, type: :model do
   let(:customer) { build(:customer) }
+  let(:customer2) { create(:customer) }
 
   describe "validations" do
     context "when first_name is blank or nil" do
@@ -30,7 +31,7 @@ RSpec.describe Customer, type: :model do
 
         it "is not valid" do
           expect(customer).not_to be_valid
-          expect(customer.errors[:birthdate]).to include("is not a valid date")
+          expect(customer.errors[:birthdate]).to include("can't be blank")
         end
       end
 
@@ -55,7 +56,7 @@ RSpec.describe Customer, type: :model do
       end
 
       context "when phone_number is not unique" do
-        before { customer.phone_number = "09151234567" }
+        before { customer.phone_number = customer2.phone_number }
 
         it "is not valid" do
           expect(customer).not_to be_valid

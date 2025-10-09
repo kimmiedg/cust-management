@@ -1,8 +1,59 @@
-# Omakase Ruby styling for Rails
 inherit_gem: { rubocop-rails-omakase: rubocop.yml }
 
-# Overwrite or add rules to create your own house style
-#
-# # Use `[a, [b, c]]` not `[ a, [ b, c ] ]`
-# Layout/SpaceInsideArrayLiteralBrackets:
-#   Enabled: false
+require:
+  - rubocop-rails
+
+AllCops:
+  TargetRubyVersion: 3.2
+  NewCops: enable
+  Exclude:
+    - 'db/schema.rb'
+    - 'bin/**/*'
+    - 'node_modules/**/*'
+    - 'vendor/**/*'
+    - 'tmp/**/*'
+    - 'Gemfile'
+    - 'config/**/*'
+    - 'spec/**/*'
+    - 'test/**/*'
+    - 'lib/**/*'
+    - 'db/migrate/**/*'
+
+Style/StringLiterals:
+  Enabled: true
+  EnforcedStyle: double_quotes
+  Include:
+    - 'app/controllers/**/*'
+    - 'app/models/**/*'
+    - 'app/services/**/*'
+
+Style/StringLiteralsInInterpolation:
+  EnforcedStyle: double_quotes
+  Include:
+    - 'app/controllers/**/*'
+    - 'app/models/**/*'
+    - 'app/services/**/*'
+
+Style/FrozenStringLiteralComment:
+  Enabled: true
+  EnforcedStyle: always
+  Include:
+    - 'app/controllers/**/*'
+    - 'app/models/**/*'
+    - 'app/services/**/*'
+
+Rails:
+  Enabled: true
+
+# Optional: make RuboCop less strict about line length, etc.
+Layout/LineLength:
+  Max: 120
+
+# Optional: turn off some noisy cops
+Metrics/BlockLength:
+  Exclude:
+    - 'spec/**/*'
+
+# Optional: auto-correct safe cops only
+Lint/Debugger:
+  Enabled: true

@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 source "https://rubygems.org"
 
 gem "rails", "~> 8.0.2", ">= 8.0.2.1"
@@ -13,8 +15,10 @@ gem "thruster", require: false
 
 group :development, :test do
   gem "debug", platforms: %i[ mri windows ], require: "debug/prelude"
-  gem 'rspec-rails', '~> 8.0.0'
-  gem 'pry', '~> 0.15.0'
+  gem "rspec-rails", "~> 8.0.0"
+  gem "pry", "~> 0.15.0"
+  gem "rubocop", require: false
+  gem "rubocop-rails", require: false
   gem "brakeman", require: false
   gem "rubocop-rails-omakase", require: false
 end

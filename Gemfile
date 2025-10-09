@@ -18,6 +18,7 @@ group :development, :test do
   gem "rspec-rails", "~> 8.0.0"
   gem "pry", "~> 0.15.0"
   gem "faker"
+  gem 'factory_bot_rails'
   gem "rubocop", require: false
   gem "rubocop-rails", require: false
   gem "brakeman", require: false

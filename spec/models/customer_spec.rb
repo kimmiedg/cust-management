@@ -49,17 +49,18 @@ RSpec.describe Customer, type: :model do
         before { customer.phone_number = "123phonenumber" }
 
         it "is not valid" do
-            expect(customer).not_to be_valid
-            expect(customer.errors[:phone_number]).to include("is not a valid phone number")
-          end
+          expect(customer).not_to be_valid
+          expect(customer.errors[:phone_number]).to include("is not a valid phone number")
         end
       end
 
       context "when phone_number is not unique" do
         before { customer.phone_number = "09151234567" }
 
-        expect(customer).not_to be_valid
-        expect(customer.errors[:phone_number]).to include("has already been taken")
+        it "is not valid" do
+          expect(customer).not_to be_valid
+          expect(customer.errors[:phone_number]).to include("has already been taken")
+        end
       end
     end
   end

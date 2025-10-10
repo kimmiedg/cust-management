@@ -3,7 +3,7 @@
 module Api
   module V1
     class CustomersController < Api::V1::BaseController
-      before_action :set_customer, only: [ :show, :update ]
+      before_action :set_customer, only: [ :show, :update, :destroy ]
 
       def index
         customers = Customer.all
@@ -27,6 +27,14 @@ module Api
       def update
         if @customer.update(customer_params)
           render json: @customer, status: :ok
+        else
+          render json: { error: @customer.errors.full_messages.join(", ") }, status: :unprocessable_entity
+        end
+      end
+
+      def destroy
+        if @customer.destroy
+          render json: { success: "Successfully deleted" }, status: :ok
         else
           render json: { error: @customer.errors.full_messages.join(", ") }, status: :unprocessable_entity
         end

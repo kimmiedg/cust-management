@@ -89,4 +89,30 @@ RSpec.describe "Api::V1::Customers", type: :request do
       end
     end
   end
+
+  describe "#UPDATE-PUT /api/v1/customers/:id" do
+    let!(:customer2) { create(:customer, phone_number: "09150000000")}
+
+    before { put "/api/v1/customers/#{customer2.id}", params: customer_params }
+
+    context "when the params are valid" do
+      let(:customer_params) { { customer: { first_name: "Hiraya" } } }
+
+      it "should update the customer" do
+        expect(response).to have_http_status(:ok)
+        expect(res["first_name"]).to eq("Hiraya")
+      end
+    end
+
+    context "when the params are invalid" do
+      context "when phone number is taken" do
+        let(:customer_params) { { customer: { phone_number: customer.phone_number } } }
+
+        it "should not update the customer" do
+          expect(response). to have_http_status(:unprocessable_entity)
+          expect(res["error"]).to eq("Phone number has already been taken")
+        end
+      end
+    end
+  end
 end

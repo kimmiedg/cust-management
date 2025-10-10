@@ -1,29 +1,39 @@
-<<<<<<< HEAD
 # cust-management
 Customer Management Application
-=======
-# README
+Built on Ruby on Rails, Postgresql and Docker.
 
-This README would normally document whatever steps are necessary to get the
-application up and running.
+Setup Instructions
 
-Things you may want to cover:
+1. Clone the repository<br>
 
-* Ruby version
+```bash
+git clone https://github.com/yourusername/customer-management.git
+cd customer-management
+```
 
-* System dependencies
+2. Build and start docker containers<br>
+<sub> doing this will mount the postgresql and the codebase to the container</sub>
+```bash
+docker-compose up --build
+```
 
-* Configuration
+3. Database Setup<br>
+<sub>inside the rails container run the ff: commands</sub>
+```bash
+docker-compose exec web bash
+```
+<sub>then</sub>
+```bash
+rails db:create db:migrate
+```
 
-* Database creation
+4.Running Specs<br>
+```bash
+rspec
+```
 
-* Database initialization
-
-* How to run the test suite
-
-* Services (job queues, cache servers, search engines, etc.)
-
-* Deployment instructions
-
-* ...
->>>>>>> 58f14bf (Initialize repository.)
+<br><br>
+LINK TO ACCESS API DOCUMENTATION
+```bash
+bj4v593ydc.apidog.io
+```

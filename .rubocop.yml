@@ -60,6 +60,9 @@ Metrics/BlockLength:
   Exclude:
     - 'spec/**/*'
 
+Rails/StrongParametersExpect:
+  Enabled: false
+
 # Optional: auto-correct safe cops only
 Lint/Debugger:
   Enabled: true

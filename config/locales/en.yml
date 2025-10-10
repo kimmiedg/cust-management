@@ -29,3 +29,12 @@
 
 en:
   hello: "Hello world"
+
+en:
+  activerecord:
+    errors:
+      models:
+        customer:
+          attributes:
+            phone_number:
+              invalid: "is not a valid phone number"

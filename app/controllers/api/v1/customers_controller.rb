@@ -1,7 +1,9 @@
+# frozen_string_literal: true
+
 module Api
   module V1
     class CustomersController < Api::V1::BaseController
-      before_action :set_customer, only: [:show]
+      before_action :set_customer, only: [ :show, :update ]
 
       def index
         customers = Customer.all
@@ -19,6 +21,14 @@ module Api
           render json: customer, status: :ok
         else
           render json: { error: customer.errors.full_messages.join(", ") }, status: :unprocessable_entity
+        end
+      end
+
+      def update
+        if @customer.update(customer_params)
+          render json: @customer, status: :ok
+        else
+          render json: { error: @customer.errors.full_messages.join(", ") }, status: :unprocessable_entity
         end
       end
 

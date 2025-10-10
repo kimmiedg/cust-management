@@ -115,4 +115,24 @@ RSpec.describe "Api::V1::Customers", type: :request do
       end
     end
   end
+
+  describe "#DESTROY-DELETE /api/v1/customers/:id" do
+    context "when the customer id is correct" do
+      it "should successfully be deleted" do
+        delete "/api/v1/customers/#{customer.id}"
+
+        expect(response).to have_http_status(:ok)
+        expect(res["success"]).to eq("Successfully deleted")
+      end
+    end
+
+    context "when the customer id is incorrect" do
+      it "should show error" do
+        delete "/api/v1/customers/0"
+        
+        expect(response).to have_http_status(:not_found)
+        expect(res["error"]).to eq("Record not found")
+      end
+    end
+  end
 end
